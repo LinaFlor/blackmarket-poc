@@ -2,12 +2,17 @@ import React from 'react';
 import { showMessage } from 'react-native-flash-message';
 
 import { useLogin } from '@/api/auth/use-login';
+import { getAxiosErrorMessage } from '@/api/common';
 import { LoginForm, type LoginFormProps } from '@/components/login-form';
 import { FocusAwareStatusBar } from '@/components/ui';
 
 export default function Login() {
   const { mutate: login, isPending } = useLogin({
-    onError: (error) => showMessage({ message: error.message, type: 'danger' }),
+    onError: (error) =>
+      showMessage({
+        message: getAxiosErrorMessage(error, 'Sign in failed'),
+        type: 'danger',
+      }),
   });
 
   const onSubmit: LoginFormProps['onSubmit'] = (data) => {

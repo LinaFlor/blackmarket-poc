@@ -4,4 +4,7 @@ import { Env } from '@/lib/env';
 
 export const client = axios.create({
   baseURL: Env.API_URL,
+  headers: {
+    Accept: 'application/json',
+  },
 });
