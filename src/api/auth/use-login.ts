@@ -5,23 +5,24 @@ import { client } from '../common';
 type Variables = {
   email: string;
   password: string;
-  expiresInMins?: number;
 };
 
-type Response = {
-  id: number;
-  username: string;
-  email: string;
-  accessToken: string;
-  refreshToken: string;
-};
+/** Tokens vienen en headers (Devise Token Auth); el body es el usuario en JSON. */
+type Response = Record<string, unknown>;
 
 const login = async (variables: Variables) => {
   const { data } = await client({
     url: '/v1/users/sign_in',
     method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
     data: {
-      user: variables,
+      user: {
+        email: variables.email,
+        password: variables.password,
+      },
     },
   });
   return data;

@@ -9,29 +9,23 @@ type Variables = {
   passwordConfirmation: string;
 };
 
-type Response = {
-  status: string;
-  data: {
-    id: string;
-    email: string;
-    name: string;
-    provider: string;
-    uid: string;
-    allowPasswordChange: boolean;
-    createdAt: string;
-    updatedAt: string;
-    nickname?: string;
-    image?: string;
-    birthday?: string;
-  };
-};
+type Response = Record<string, unknown>;
 
 const signUp = async (variables: Variables) => {
   const { data } = await client({
     url: '/v1/users',
     method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
     data: {
-      user: variables,
+      user: {
+        email: variables.email,
+        name: variables.name,
+        password: variables.password,
+        password_confirmation: variables.passwordConfirmation,
+      },
     },
   });
 
